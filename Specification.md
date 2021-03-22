@@ -533,12 +533,13 @@ A list of known false positives that may occur.
 
 **Attribute**: level
 
-The level field contains one of four string values. It describes the criticality of a triggered rule. While `low` and `medium` level events have an informative character, events with `high` and `critical` level should lead to immediate reviews by security analysts. 
+The level field contains one of five string values. It describes the criticality of a triggered rule. While `low` and `medium` level events have an informative character, events with `high` and `critical` level should lead to immediate reviews by security analysts. 
 
-- `low` : Interesting event but rarely an incident. Low events are relevant in high numbers or combination with others. A security analyst has to review the events and identify anomalies or suspicious indicators. Use them in a dashboard panel, e.g. in form of a chart.
-- `medium` : Relevant event that should be reviewed manually on a more frequent basis. A security analyst has to review the events and identify anomalies or suspicious indicators. List the events in a dashboard panel for manual review.
-- `high` : Relevant event that should trigger an internal alert and requires a prompt review.
-- `critical` : Highly relevant event that indicates a incident. We recommend critical events for immediate response actions and external notifications (E-Mail, Ticket).
+- `informational`: Rule is intended for enrichment of events, e.g. by tagging them. No case or alerting should be triggered by such rules because it is expected that a huge amount of events will match these rules.
+- `low`: Notable event but rarely an incident. Low rated events can be relevant in high numbers or combination with others. Immediate reaction shouldn't be necessary, but a regular review is recommended.
+- `medium`: Relevant event that should be reviewed manually on a more frequent basis.
+- `high`: Relevant event that should trigger an internal alert and requires a prompt review.
+- `critical`: Highly relevant event that indicates an incident. Critical events should be reviewed immediately.
 
 ## Tags
 
