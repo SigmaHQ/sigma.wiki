@@ -468,20 +468,22 @@ The condition is the most complex part of the specification and will be subject 
 
   `keywords and not filters`
 
-- Pipe
-
-  `search_expression | aggregation_expression`
-
-  A pipe indicates that the result of *search_expression* is aggregated by *aggregation_expression* and possibly
-  compared with a value
-
-  The first expression must be a search expression that is followed by an aggregation expression with a condition.
-
 - Brackets
 
   `selection1 and (keywords1 or keywords2)`
 
-- Aggregation expression
+- Pipe (deprecated)
+
+  `search_expression | aggregation_expression`
+
+  A pipe indicates that the result of *search_expression* is aggregated by *aggregation_expression* and possibly
+  compared with a value.
+
+  The first expression must be a search expression that is followed by an aggregation expression with a condition.
+
+  Aggregations in the condition are deprecated and will be replaced with Sigma correlations.
+
+- Aggregation expression (deprecated)
 
   agg-function(agg-field) [ by group-field ] comparison-op value
 
@@ -498,7 +500,6 @@ The condition is the most complex part of the specification and will be subject 
   Example: `count(UserName) by SourceWorkstation > 3`
 
   This comparison counts distinct user names grouped by SourceWorkstations.
-
 
 - Near aggregation expression
 
