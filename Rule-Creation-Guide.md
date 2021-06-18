@@ -56,7 +56,7 @@ Good Examples:
 
 ### ID
 
-No known pitfalls. We use the optional field `id` in our repo to provide a unique identifier that never changes, while all other field values of that rule could change over time. 
+No known pitfalls. We use the optional field `id` in our repo to provide a unique identifier that never changes, while all other field values of that rule could change over time. You can simply create an ID in form of an UUID on [this](https://www.uuidgenerator.net/version4) web page. 
 
 ### Status
 
