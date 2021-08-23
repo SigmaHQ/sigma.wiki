@@ -290,10 +290,21 @@ A definition that can consist of two different data structures - lists and maps.
 ### General 
 
 * All values are treated as case-insensitive strings
-* You can use wildcard characters '*' and '?' in strings
-* Wildcards can be escaped with `\`, e.g. `\*`. If some wildcard after a backslash should be searched, the backslash has to be escaped: `\\*`.
+* You can use wildcard characters `*` and `?` in strings (see also escaping section below)
 * Regular expressions are case-sensitive by default
 * You don't have to escape characters except the string quotation marks `'`
+
+### Escaping
+
+The backslash character `\` is used for escaping of wildcards `*` and `?` as well as the backslash character itself. Escaping of the backslash is necessary if it is followed by a wildcard depending on the desired result.
+
+Summarized, there are the following possibilities:
+
+* Plain backslash not followed by a wildcard can be expressed as single `\` or double backslash `\\`. For simplicity reasons the single notation is recommended.
+* A wildcard has to be escaped to handle it as a plain character: `\*`
+* The backslash before a wildcard has to be escaped to handle the value as a backslash followed by a wildcard: `\\*`
+* Three backslashes are necessary to escape both, the backslash and the wildcard and handle them as plain values: `\\\*`
+* Three or four backslashes are handled as double backslash. Four a recommended for consistency reasons: `\\\\` results in the plain value `\\`.
 
 ### Lists
 
