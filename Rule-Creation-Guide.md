@@ -44,6 +44,7 @@ level: one of four levels (low, medium, high, critical)
 - Don't use a prefix in the title like "Detects .."
 - Use a short title with less than 50 characters as an alert name
 - Save any explanation for the description
+- Use [title casing](https://en.wikipedia.org/wiki/Title_case) (e.g. 'Suspicious PowerShell CommandLine' and not 'Suspicious powershell commandline')
 
 Bad Examples:
 - Detects a process execution in a Windows folder that shouldn't contain executables (unnecessary prefix, too long, all lower case, contains an explanation)
