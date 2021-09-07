@@ -137,6 +137,18 @@ expressed in a plain way. On the other hand, some corner cases require additiona
 * Write `\\*` if you want a plain backslash followed by a wildcard `*` as resulting value.
 * Write `\\\*` if you want a plain backslash followed by a plain `*` as resulting value.
 
+Be aware that backslashes have a special semantic in regular expressions. Under some circumstances more backslashes are required as in plain values. Example:
+```
+    CommandLine|re: ...\\Microsoft...
+```
+
+Intention: Backslash followed by a plain M.
+Result: Escaped M (`\M`). This is invalid in Perl-compatible regular expressions used by many target systems and will cause an error in the new Sigmatools.
+Fix:
+```
+    CommandLine|re: ...\\\\Microsoft...
+```
+
 ### Value Modifiers
 
 Even though it is technically possible to chain value modifiers arbitrary, not all combinations make sense. The following ordering
