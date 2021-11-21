@@ -91,3 +91,8 @@ You can find all possible field values in the [Sysmon Community Guide](https://g
 * `category: dns`
 * `category: webserver`
   * Uses the same field names as `category: proxy`
+* `product: antivirus`
+  * Field Names:
+    * Filename: the name and path of the source threat file
+    * Signature: name of the threat like "EICAR-Test-File"
+    * Action: action take by the antivirus like "delete"
