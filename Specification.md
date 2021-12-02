@@ -467,7 +467,7 @@ The condition is the most complex part of the specification and will be subject 
   Logical OR (`1 of them`) or AND (`all of them`) across all defined search identifiers. The search identifiers
   themselves are logically linked with their default behaviour for maps (AND) and lists (OR).
 
-  The usage of `all of them` is discouraged, as it prevents the possibility of downstream users of a rule to generically filter unwanted matches. See `all of search-identifier-pattern` in the next section as the preferred method.
+  The usage of `all of them` is discouraged, as it prevents the possibility of downstream users of a rule to generically filter unwanted matches. See `all of {search-identifier-pattern}` in the next section as the preferred method.
 
   Example: `1 of them` means that one of the defined search identifiers must appear.
 
@@ -476,6 +476,7 @@ The condition is the most complex part of the specification and will be subject 
   Same as *1/all of them*, but restricted to matching search identifiers. Matching is done with * wildcards (any number of characters) at arbitrary positions in the pattern.
 
   Examples:
+  - `all of selection*`
   - `1 of selection* and keywords`
   - `any of selection* and not filters`
 
