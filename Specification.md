@@ -351,6 +351,26 @@ detection:
 condition: selection
 ```
 
+### Field Usage
+
+1. For fields with existing field-mappings, use the mapped field name.
+
+Examples from [the generic config `tools\config\generic\windows-audit.yml`](https://github.com/SigmaHQ/sigma/blob/master/tools/config/generic/windows-audit.yml#L23-L28) (e.g. use `Image` over `NewProcessName`):
+```
+fieldmappings:
+    Image: NewProcessName
+    ParentImage: ParentProcessName
+    Details: NewValue
+    ParentCommandLine: ProcessCommandLine
+    LogonId: SubjectLogonId
+```
+
+2. For new or rarely used fields, use them as they appear in the log source and strip all spaces. (That means: Only, if the field is not already mapped to another field name.)
+
+Examples:
+* `New Value` -> `NewValue`
+* `SAM User Account` -> `SAMUserAccount`
+
 ### Special Field Values
 
 There are special field values that can be used.
