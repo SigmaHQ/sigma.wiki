@@ -2,7 +2,7 @@
 
 The rules consist of a few required sections and several optional ones.
 
-```
+```yaml
 title
 id [optional]
 related [optional]
@@ -36,7 +36,8 @@ tags [optional]
 # Schema
 
 ## Rx YAML
-```
+
+```yaml
 type: //rec
 required:
     title:
@@ -79,53 +80,21 @@ required:
                             length:
                                 min: 2
 optional:
-    id:
-        type: //any
-        of:
-            - type: //str
-              length:
-                  min: 1
-                  max: 64
-    related:
-        type: //arr
-        contents:
-            type: //rec
-            required:
-                type:
-                    type: //any
-                    of:
-                        - type: //str
-                          value: derived
-                        - type: //str
-                          value: obsoletes
-                        - type: //str
-                          value: merged
-                        - type: //str
-                          value: renamed
-                id:
-                    type: //any
-                    of:
-                        - type: //str
-                          length:
-                              min: 1
-                              max: 64
-                        - type: //arr
-                          contents: //str
-                          length:
-                              min: 1
-                              max: 64
     status:
         type: //any
         of:
             - type: //str
               value: stable
             - type: //str
-              value: testing
+              value: test
             - type: //str
               value: experimental
+            - type: //str
+              value: deprecated
+            - type: //str
+              value: unsupported
     description: //str
     author: //str
-    license: //str
     references:
         type: //arr
         contents: //str
@@ -144,6 +113,8 @@ optional:
         type: //any
         of:
             - type: //str
+              value: informational
+            - type: //str
               value: low
             - type: //str
               value: medium
@@ -151,9 +122,6 @@ optional:
               value: high
             - type: //str
               value: critical
-    tags:
-        type: //arr
-        contents: //str
 rest: //any
 ```
 
