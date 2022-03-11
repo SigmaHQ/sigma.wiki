@@ -466,7 +466,7 @@ The condition is the most complex part of the specification and will be subject 
   Examples:
   - `all of selection*`
   - `1 of selection* and keywords`
-  - `any of selection* and not filters`
+  - `1 of selection* and not 1 of filter*`
 
 - Negation with 'not'
 
