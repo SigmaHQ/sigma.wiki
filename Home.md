@@ -1,6 +1,6 @@
 Welcome to the Sigma wiki!
 
-* The Sigma specification draft can be found [here](Specification).
+* The Sigma specification can be found [here](Specification). Sigma correlations are specified [here](https://github.com/SigmaHQ/sigma/wiki/Specification:-Sigma-Correlations).
 * This [page](https://github.com/Neo23x0/sigma/wiki/Rule-Creation-Guide) contains a guide on how to write Sigma rules for our repository
 * Information about the Sigma rule converter called 'sigmac' can be found [here](Converter-Tool-Sigmac).
 
