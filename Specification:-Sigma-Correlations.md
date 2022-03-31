@@ -15,15 +15,16 @@ name: failed_login
 
 A correlation document has the following attributes:
 
-* The already existing action field is extended by a new value correlation to declare correlation rules.
-* type is the correlation type (see 2.1)
-* rule refers to one or multiple Sigma rules or correlations (allowing definition of chains of correlations) defining events to be correlated
-* group-by optionally defines one or multiple fields which should be treated as separate event occurrence scope. Examples:
+* The already existing `action` field is extended by a new value correlation to declare correlation rules.
+* `type` is the correlation type (see below)
+* `rule` refers to one or multiple Sigma rules or correlations (allowing definition of chains of correlations) defining events to be correlated
+* `group-by` optionally defines one or multiple fields which should be treated as separate event occurrence scope. Examples:
   * count events by user
   * temporal proximity must occur on one system by the same user
-* timespan defines a time period in which the correlation should be applied
-* condition defines a condition for correlations counting entities (see below)
-* level defines a severity level adjustment if the correlation matches. This allows to give single event hits a low or informational severity and increasing this to higher levels in case of correlating appearances of events.
+* `timespan` defines a time period in which the correlation should be applied
+* `condition` defines a condition for correlations counting entities (see below)
+* `level` defines a severity level adjustment if the correlation matches. This allows to give single event hits a low or informational severity and increasing this to higher levels in case of correlating appearances of events.
+* `aliases` defines field name aliases that are applied to correlated Sigma rules. The defined aliases can then be defined in `group-by` and allows aggregation across different fields in different event types.
 * Further fields might be required depending on the correlation type
 
 All rules in a file, basic event rules as well as correlations, might contain an additional attribute generate. If this is set to true, the rule will generate a query, even if it is referred by other correlations, which would normally cause that the rule wouldn’t generate a separate query.
@@ -54,6 +55,21 @@ The field condition defines the condition that must evaluate to true to generate
 * lt: the count must be lesser than the given value
 * lte: the count must be lesser than or equal the given value
 * range: the count must be in the given range specified as value in the format min..max. The ranges include the min and max values.
+
+## Field Name Aliases
+
+Sometimes correlation of values in the same fields is not sufficient. E.g. a correlation rule might require to aggregate events that appear from a source address in one event and the same address as destination in another event. A Sigma correlation rule can contain an `aliases` attribute that defines an alias for different field names in events matched by different Sigma rules. The alias field names can then be referenced in `group-by` attributes and are resolved to their respective field names.
+
+Aliases are defined as follows:
+
+```
+aliases:
+  <alias name>:
+    <Sigma rule name>: <source field name in event matched by Sigma rule>
+[...]
+```
+
+The field names referenced in aliases must not necessarily appear in the Sigma rules, but in the events matched by the Sigma rules.
 
 ## Chaining
 
@@ -139,6 +155,44 @@ group-by:
     - User
 timespan: 5m
 ordered: false
+```
+
+## Field Name Aliases
+
+The following correlation rule defines field name aliases `internal_ip` and `remote_ip` that are used in the `group-by` attribute. The `internal_ip` alias references to the field `destination.ip` in the events matched by the Sigma rule `internal_error` and `source.ip` in the events matched by the Sigma rule `new_network_connection`. The correlation rule then only matches if the events appear with the same address in the respective fields of the events matching the referenced Sigma rules.
+
+```
+name: internal_error
+detection:
+  selection:
+    http.response.status_code: 500
+  condition: selection
+---
+name: new_network_connection
+detection:
+  selection:
+    event.category: network
+    event.type: connection
+    event.outcome: success
+  condition: selection
+---
+action: correlation
+type: temporal
+rule:
+  - internal_error
+  - new_network_connection
+group-by:
+  - internal_ip
+  - remote_ip
+timespan: 10s
+ordered: true
+aliases:
+  internal_ip:
+    internal_error: destination.ip
+    new_network_connection: source.ip
+  remote_ip:
+    internal_error: source.ip
+    new_network_connection: destination.ip
 ```
 
 ## Correlation Chaining
