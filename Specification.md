@@ -407,6 +407,7 @@ multiple values.
 * `utf16be`: transforms value to UTF16-BE encoding, e.g. `cmd` > `00 63 00 6d 00 64` (only used in combination with base64 modifiers)
 * `wide`: alias for `utf16le` modifier
 * `utf16`: prepends a [byte order mark](https://en.wikipedia.org/wiki/Byte_order_mark) and encodes UTF16, e.g. `cmd` > `FF FE 63 00 6d 00 64 00` (only used in combination with base64 modifiers)
+* `windash`: Add a new variant where all `-` occurrences are replaced with `/`. The original variant is also kept unchanged.
 
 ##### Types
 
