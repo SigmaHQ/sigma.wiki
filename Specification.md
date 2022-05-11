@@ -396,6 +396,9 @@ multiple values.
   changes
   this to *AND*. This is useful if you want to express a command line invocation with different
   parameters where the order may vary and removes the need for some cumbersome workarounds.
+  
+  Single item values are not allowed to have an `all` modifier as some back-ends cannot support it.
+  If you use it as a workaround to duplicate a field in a selection, use a new selection instead.
 * `base64`: The value is encoded with Base64.
 * `base64offset`: If a value might appear somewhere in a base64-encoded value the representation
   might change depending on the position in the overall value. There are three variants for shifts
