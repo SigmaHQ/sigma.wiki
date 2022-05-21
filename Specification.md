@@ -469,9 +469,9 @@ The condition is the most complex part of the specification and will be subject 
 
   The first expression must be a search expression that is followed by an aggregation expression with a condition.
 
-  Aggregations in the condition are deprecated and will be replaced with Sigma correlations.
+  Aggregations in the condition are deprecated and will be replaced with [Sigma correlations](https://github.com/SigmaHQ/sigma/wiki/Specification:-Sigma-Correlations).
 
-- Aggregation expression (deprecated, see [correlations draft](https://1drv.ms/w/s!AmV9jfmd5VQ0uj02_e04EV_Ra-MU) for future plans)
+- Aggregation expression (deprecated, see [Sigma Correlations specification](https://github.com/SigmaHQ/sigma/wiki/Specification:-Sigma-Correlations) for future plans)
 
   agg-function(agg-field) [ by group-field ] comparison-op value
 
@@ -489,7 +489,7 @@ The condition is the most complex part of the specification and will be subject 
 
   This comparison counts distinct user names grouped by SourceWorkstations.
 
-- Near aggregation expression (deprecated, see [correlations draft](https://1drv.ms/w/s!AmV9jfmd5VQ0uj02_e04EV_Ra-MU) for future plans)
+- Near aggregation expression (deprecated, see [Sigma Correlations specification](https://github.com/SigmaHQ/sigma/wiki/Specification:-Sigma-Correlations) for future plans)
 
   near *search-id-1* [ [ and *search-id-2* | and not *search-id-3* ] ... ]
 
