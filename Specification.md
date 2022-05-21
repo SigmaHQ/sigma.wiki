@@ -23,7 +23,6 @@ detection
       {string-list} [optional]
       {field: value} [optional]
    ...
-   timeframe [optional]
    condition
 fields [optional]
 falsepositives [optional]
@@ -63,8 +62,6 @@ required:
                       contents: //str
                       length:
                           min: 2
-        optional:
-            timeframe: //str
         rest:
             type: //any
             of:
@@ -417,23 +414,6 @@ multiple values.
 * *re*: value is handled as regular expression by backends. Currently, this is only supported by
   the Elasticsearch query string backend (*es-qs*). Further (like Splunk) are planned or have
   to be implemented by contributors with access to the target systems.
-
-### TimeFrame
-
-A relative time frame definition using the typical abbreviations for day, hour, minute, second.
-
-Examples:
-
-```
-15s  (15 seconds)
-30m  (30 minutes)
-12h  (12 hours)
-7d   (7 days)
-3M   (3 months)
-```
-The time frame is defined in the *timeframe* attribute of the *detection* section.
-
-Note: The time frame is often a manual setting that has to be defined within the SIEM system and is not part of the generated query.
 
 ## Condition
 
