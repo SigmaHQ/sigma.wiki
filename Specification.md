@@ -174,6 +174,7 @@ Currently the following types are defined:
 * renamed: The rule had previously the referred identifier or identifiers but was renamed for any
   other reason, e.g. from a private naming scheme to UUIDs, to resolve collisions etc. It's not
   expected that a rule with this id exists anymore.
+* similar: Use to relate similar rules to each other (e.g. same detection content applied to different log sources, rule that is a modified version of another rule with a different level)
 
 ## Status (optional)
 
