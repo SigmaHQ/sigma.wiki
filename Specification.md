@@ -337,6 +337,18 @@ Examples:
 * `New Value` -> `NewValue`
 * `SAM User Account` -> `SAMUserAccount`
 
+3. Clarification on Windows events from the EventViewer:
+    1. Some fields are defined as attributes of the XML tags (in the `<System>` header of the events). The tag and attribute names have to be linked with an underscore character '_'.
+    2. In the `<EventData>` body of the event the field name is given by the `Name` attribute of the `Data` tag.
+
+Examples i:
+* `<Provider Name="Service Control Manager" Guid="[...]" EventSourceName="[...]" />` will be `Provider_Name`
+* ` <Execution ProcessID="788" ThreadID="792" />` will be `Execution_ProcessID`
+
+Examples ii:
+* `<Data Name="User">NT AUTHORITY\SYSTEM</Data>` will be `User`
+* `<Data Name="ServiceName">MpKsl4eaa0a76</Data>` will be `ServiceName`
+
 ### Special Field Values
 
 There are special field values that can be used.
