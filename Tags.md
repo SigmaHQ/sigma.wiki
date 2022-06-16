@@ -6,6 +6,7 @@ This page defines some standardized tags that can be used to categorize Sigma ru
 
 * attack: Categorization according to [MITRE ATT&CK](https://attack.mitre.org)
 * car: Link to the corresponding [MITRE Cyber Analytics Repository (CAR)](https://car.mitre.org/)
+* tlp: [Traffic Light Protocol](https://www.first.org/tlp/)
 
 ### Namespace: attack
 
@@ -30,3 +31,7 @@ Tactics:
 ### Namespace: car
 
 Use the CAR tag from the [analytics repository](https://car.mitre.org/analytics/) without the prepending `CAR-`. Example tag: `car.2016-04-005`.
+
+### Namespace: tlp
+
+All TLP levels defined by the [FIRST TLP-SIG](https://www.first.org/tlp/) in lower case, e.g. `tlp.amber`.
