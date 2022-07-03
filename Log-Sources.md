@@ -5,30 +5,46 @@ Warning: This is a verison in progress
 
 Please feel free to complete or correct it
 
-# Cloud folder
+# Application folder
+
 |Product | Logsource | Event |
 |--------|-----------|-------|
-|Aws|product: aws<br>service: cloudtrail
-|Azure|product: azure<br>service: activitylogs
-|Azure|product: azure<br>service: signinlogs
-|Gcp|
-|Gworkspace|
-|M365|
-|Okta|
-|Onelogin|
+| |category: antivirus|antivirus detection message (format depends on the editor)
+|django |category: application<br>product: django
+|python |category: application<br>product: python
+|rpc_firewall |product: rpc_firewall<br>category: application
+|ruby_on_rails |category: application<br>product: ruby_on_rails
+|spring |category: application<br>product: spring
+|sql |category: application<br>product: sql
+
+# Cloud folder
+
+|Product | Logsource | Event |
+|--------|-----------|-------|
+|Aws |product: aws<br>service: cloudtrail
+|Azure |product: azure<br>service: activitylogs
+|Azure |product: azure<br>service: signinlogs
+|Gcp |product: gcp<br>service: gcp.audit
+|Gworkspace|product: google_workspace<br>service: google_workspace.admin
+|M365|product: m365<br>service: threat_management
+|Okta|product: okta<br>service: okta
+|Onelogin|product: onelogin<br>service: onelogin.events
 
 # Linux folder
 
 |Product | Logsource | Event |
 |--------|-----------|-------|
 |Linux |category: file_create<br>product: linux
-|Linux |category: network_connection<br>product: linux| EventID: 3 service: sysmon
-|Linux |category: process_creation<br>product: linux| EventID: 1 service: sysmon
+|Linux |category: network_connection<br>product: linux| EventID: 3<br>service: sysmon
+|Linux |category: process_creation<br>product: linux| EventID: 1<br>service: sysmon
+|Linux |product:linux | any logs
 |Linux |product: linux<br>service: auditd | auditd.log
 |Linux |product: linux<br>service: auth| auth.log
 |Linux |product: linux<br>service: clamav
+|Linux |product: linux<br>service: cron
 |Linux |product: linux<br>service: guacamole
 |Linux |product: linux<br>service: modsecurity
+|Linux |product: linux<br>service: sudo
 |Linux |product: linux<br>service: sshd
 |Linux |product: linux<br>service: syslog 
 |Linux |product: linux<br>service: vsftpd
@@ -40,6 +56,23 @@ Please feel free to complete or correct it
 |--------|-----------|-------|
 |Macos |category: file_event<br>product: macos 
 |Macos |category: process_creation<br>product: macos
+
+# Network folder
+
+|Product | Logsource | Event |
+|--------|-----------|-------|
+|Cisco |product: cisco<br>service: aaa<br>category: accounting
+| |category: dns
+| |category: firewall 
+|Zeek |product: zeek<br>service: dce_rpc 
+|Zeek |product: zeek<br>service: dns
+|Zeek |product: zeek<br>service: http
+|Zeek |product: zeek<br>service: kerberos
+|Zeek |product: zeek<br>service: rdp
+|Zeek |product: zeek<br>service: smb_files
+|Zeek |product: zeek<br>service: x509
+| |category: proxy
+| |category: webserver
 
 # Windows folder
 
