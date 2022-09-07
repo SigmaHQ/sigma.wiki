@@ -21,6 +21,7 @@ logsource
 detection
    {search-identifier} [optional]
       {string-list} [optional]
+      {map-list} [optional]
       {field: value} [optional]
    ...
    condition
@@ -66,7 +67,17 @@ required:
             type: //any
             of:
                 - type: //arr
-                  contents: //str
+                  of:
+                      - type: //str
+                      - type: //map
+                        values:
+                            type: //any
+                            of:
+                                - type: //str
+                                - type: //arr
+                                  contents: //str
+                                  length:
+                                    min: 2
                 - type: //map
                   values:
                       type: //any
@@ -249,7 +260,7 @@ Instead of definition of multiple rules for Sysmon, Windows Security Auditing an
 
 **Attribute**: detection
 
-A set of search-identifiers that represent searches on log data
+A set of search-identifiers that represent properties of searches on log data.
 
 ### Search-Identifier
 
@@ -276,9 +287,12 @@ Summarized, there are the following possibilities:
 
 ### Lists
 
-The lists contain strings that are applied to the full log message and are linked with a logical 'OR'.
+Lists can contain:
 
-Example: Matches on 'EvilService' **or** 'svchost.exe -n evil'
+* strings that are applied to the full log message and are linked with a logical 'OR'.
+* maps (see below). All map items of a list are logically linked with 'OR'.
+
+Example for list of strings: Matches on 'EvilService' **or** 'svchost.exe -n evil'
 
 ```
 detection:
@@ -287,9 +301,20 @@ detection:
     - svchost.exe -n evil
 ```
 
+Example for list of maps:
+
+```
+detection:
+  selection:
+    - Image|endswith: \\example.exe
+    - Description|contains: Test executable
+```
+
+Matches an image file `example.exe` or an executable whose description contains the string `Test executable`
+
 ### Maps
 
-Maps (or dictionaries) consist of key/value pairs, in which the key is a field in the log data and the value a string or integer value. Lists of maps are joined with a logical 'OR'. All elements of a map are joined with a logical 'AND'.
+Maps (or dictionaries) consist of key/value pairs, in which the key is a field in the log data and the value a string or integer value. All elements of a map are joined with a logical 'AND'.
 
 Examples:
 
