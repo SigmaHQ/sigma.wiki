@@ -1,0 +1,1 @@
+As the Sigmac tool chain has been deprecated. It has been movied to the [legacy sigmatools repository](https://github.com/SigmaHQ/legacy-sigmatools) for archiving purposes. 

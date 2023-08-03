@@ -1,1 +1,0 @@
-The Sigmac help moved to the [sigmac folder](https://github.com/Neo23x0/sigma/blob/master/tools/README.md) in the repository for better visibility. 
