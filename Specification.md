@@ -1,1 +1,1 @@
-The specification has been transferred to a dedicated repository that can be found [here](https://github.com/SigmaHQ/sigma-specification).
+The Sigma specification has been transferred to a dedicated repository that can be found [here](https://github.com/SigmaHQ/sigma-specification).
