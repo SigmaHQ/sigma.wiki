@@ -1,1 +1,1 @@
-The tags have been transferred to the [sigma-specifications](https://github.com/SigmaHQ/sigma-specification) repository.
+The tags section have been transferred to the [sigma-specifications](https://github.com/SigmaHQ/sigma-specification) repository.
