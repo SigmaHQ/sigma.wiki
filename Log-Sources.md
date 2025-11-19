@@ -1,1 +1,1 @@
-The Log Sources have been transferred to the [sigma-specification](https://github.com/SigmaHQ/sigma-specification) repository.
+The Log Sources section have been transferred to the [sigma-specification](https://github.com/SigmaHQ/sigma-specification) repository.
