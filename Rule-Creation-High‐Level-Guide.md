@@ -17,7 +17,7 @@ tags:
     - attack.execution
     - attack.t1059
 author: Your Name
-date: 2025/11/19
+date: 2025-11-19
 logsource:
     category: process_creation
     product: windows
