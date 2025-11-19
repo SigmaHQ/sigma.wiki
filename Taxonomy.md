@@ -1,1 +1,1 @@
-The taxonomy has been transferred to the [sigma-specification](https://github.com/SigmaHQ/sigma-specification) repository.
+The taxonomy section has been transferred to the [sigma-specification](https://github.com/SigmaHQ/sigma-specification) repository.
