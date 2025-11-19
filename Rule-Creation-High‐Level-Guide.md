@@ -7,7 +7,7 @@ Sigma is a generic and open signature format for SIEM systems and log analysis t
 A Sigma rule consists of metadata fields, a log source definition, and detection logic. Use an existing rule as a template when possible.
 
 ```yaml
-title: Short Title Under 50 Characters
+title: Title
 id: 12345678-1234-1234-1234-123456789abc
 status: experimental
 description: Detects [specific behavior or technique]
